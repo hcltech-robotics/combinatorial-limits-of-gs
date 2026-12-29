@@ -10,7 +10,6 @@ This repository contains the proofs, a CUDA renderer that searches for a represe
 | --- | --- |
 | [Benchmark the renderer](renderer/README.md) | Install the pinned gsplat source, fetch the capture, render three views and check the results against the continuous volume. |
 | [Build the Lean proofs](formal/README.md) | Lean 4.24.0, pinned Mathlib dependencies, executable examples and the axiom audit for 203 declarations. |
-| [Explore the project website](docs/) | A butterfly example, a layer-splitting demonstration and 8,192 recorded rays with independently checkable witnesses. |
 
 ## Frame time and colour error
 
@@ -34,16 +33,6 @@ These 64 × 64 crops from the GB10 run show the same part of the Christmas tree 
 | B | <img src="docs/rays/B-stock.png" width="166" alt="Stock crop in view B"> | <img src="docs/rays/B-reference.png" width="166" alt="Volume crop in view B"> | <img src="docs/rays/B-hybrid.png" width="166" alt="Hybrid crop in view B"> |
 
 The website lets you inspect the ray through each pixel. These images use the sRGB display transfer. The errors and changes quoted here are in linear RGB.
-
-## Run the website locally
-
-From the repository root, start a static server and open [the local page](http://127.0.0.1:8000/).
-
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
-```
-
-The site also works by opening `docs/index.html` directly. To make a self-contained HTML file, run `python3 tools/offline.py Ordered-layers-offline.html`. The output must be a new file outside `docs/`.
 
 ## Check the examples
 
