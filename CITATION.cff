@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this repository if you use the Lean proofs, renderer or interactive examples."
+title: "On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes"
+type: software
+authors:
+  - family-names: "von Csefalvay"
+    given-names: "Chris"
+    affiliation: "HCLTech"
+    website: "https://chrisvoncsefalvay.com/"
+repository-code: "https://github.com/chrisvoncsefalvay/combinatorial-limits-of-gs"

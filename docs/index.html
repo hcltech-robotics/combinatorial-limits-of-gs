@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<title>On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes</title>
+<meta name="author" content="Chris von Csefalvay">
+<meta name="description" content="Overlapping Gaussians can give a colour that no ordering of their layers reproduces. On a single ray, three extra pieces always suffice for exact RGB.">
+<meta name="citation_title" content="On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes">
+<meta name="citation_author" content="von Csefalvay, Chris">
+<meta name="citation_author_institution" content="HCLTech">
+<meta name="citation_language" content="en">
+<link rel="author" href="https://chrisvoncsefalvay.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://chrisvoncsefalvay.github.io/combinatorial-limits-of-gs/">
+<link rel="sitemap" type="application/xml" href="https://chrisvoncsefalvay.github.io/combinatorial-limits-of-gs/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://chrisvoncsefalvay.github.io/combinatorial-limits-of-gs/">
+<meta property="og:title" content="The combinatorial limits of ordered layers in Gaussian splatting">
+<meta property="og:description" content="Overlapping Gaussians can give a colour that no ordering of their layers reproduces. On a single ray, three extra pieces always suffice for exact RGB.">
+<meta property="og:image" content="https://chrisvoncsefalvay.github.io/combinatorial-limits-of-gs/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One butterfly rendered as a Gaussian volume, surrounded by six different colours obtained by ordering the same red, green and blue layers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The combinatorial limits of ordered layers in Gaussian splatting">
+<meta name="twitter:description" content="Overlapping Gaussians can give a colour that no ordering of their layers reproduces. On a single ray, three extra pieces always suffice for exact RGB.">
+<meta name="twitter:image" content="https://chrisvoncsefalvay.github.io/combinatorial-limits-of-gs/preview.jpg">
+<meta name="twitter:image:alt" content="One butterfly rendered as a Gaussian volume, surrounded by six different colours obtained by ordering the same red, green and blue layers.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes","headline":"On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes","description":"Overlapping Gaussians can give a colour that no ordering of their layers reproduces. On a single ray, three extra pieces always suffice for exact RGB.","author":{"@type":"Person","name":"Chris von Csefalvay","url":"https://chrisvoncsefalvay.com/","affiliation":{"@type":"Organization","name":"HCLTech"}},"inLanguage":"en-GB","isBasedOn":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/chrisvoncsefalvay/combinatorial-limits-of-gs"},"about":[{"@type":"Thing","name":"Gaussian splatting"},{"@type":"Thing","name":"Volume rendering"},{"@type":"Thing","name":"Alpha compositing"}],"subjectOf":{"@type":"Dataset","@id":"https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs","url":"https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs","name":"Combinatorial limits of Gaussian splatting — Lean theorems","description":"660 theorems from the Lean 4 development, with proof text, source locations, dependencies and axiom reports.","creator":{"@type":"Person","name":"Chris von Csefalvay","url":"https://chrisvoncsefalvay.com/","affiliation":{"@type":"Organization","name":"HCLTech"}},"license":"https://opensource.org/license/mit/","isAccessibleForFree":true},"@id":"https://chrisvoncsefalvay.github.io/combinatorial-limits-of-gs/#article","url":"https://chrisvoncsefalvay.github.io/combinatorial-limits-of-gs/","mainEntityOfPage":"https://chrisvoncsefalvay.github.io/combinatorial-limits-of-gs/","image":{"@type":"ImageObject","url":"https://chrisvoncsefalvay.github.io/combinatorial-limits-of-gs/preview.jpg","width":1200,"height":630,"caption":"One butterfly rendered as a Gaussian volume, surrounded by six different colours obtained by ordering the same red, green and blue layers."}}</script>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rays/study.css">
+<script>
+document.documentElement.classList.add('js');
+if((!location.hash||/^#(comparison|top)$/.test(location.hash))&&
+    matchMedia('(prefers-reduced-motion:no-preference)').matches&&!navigator.connection?.saveData){
+ document.documentElement.classList.add('preflight');
+ window.openingTimer=setTimeout(()=>document.documentElement.classList.remove('preflight'),4500);
+}
+</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 3.8c0-1.3 1.1-1.8 2.1-1.2L21 11c1 .6 1 1.4 0 2L7.1 21.4C6.1 22 5 21.5 5 20.2Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M7.5 4v16m9-16v16" stroke-width="4"/></symbol>
+ <symbol id="again" viewBox="0 0 24 24"><path d="M4.8 9a8 8 0 1 1-.3 6M4.8 3v6.2H11"/></symbol>
+ <symbol id="gather" viewBox="0 0 24 24"><path d="M3 4c7 0 5 8 12 8M3 20c7 0 5-8 12-8M3 12h18m-5-5 5 5-5 5"/></symbol>
+ <symbol id="spread" viewBox="0 0 24 24"><path d="M3 12c8 0 5-8 13-8h4M3 12c8 0 5 8 13 8h4M3 12h17"/></symbol>
+</svg>
+<a class="skip" href="#overview">Skip to overview</a>
+<main>
+<header id="top">
+ <h1>On the Combinatorial Limits of Ordered Layers <span>as Representations of Gaussian Volumes</span></h1>
+ <p class="byline"><a rel="author" href="https://chrisvoncsefalvay.com/">Chris von Csefalvay</a> <span>HCLTech</span></p>
+ <nav aria-label="Project resources">
+  <a href="#plain"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20C9 18 6 17 2 18V4c4-1 7 0 10 2 3-2 6-3 10-2v14c-4-1-7 0-10 2Zm0-14v14"/></svg>In plain terms</a>
+  <a href="#capture"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4"/><circle cx="12" cy="12" r="4"/></svg>Captured rays</a>
+  <a href="https://github.com/chrisvoncsefalvay/combinatorial-limits-of-gs/tree/main/formal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-3-16-4 20"/></svg>Lean proofs</a>
+  <a href="https://github.com/chrisvoncsefalvay/combinatorial-limits-of-gs/tree/main/renderer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6"/><circle cx="12" cy="14" r="1.5"/></svg>Benchmark</a>
+  <a href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 19v-7q0-8 9-9v3q-5 1-5 5h5v8Zm12 0v-7q0-8 9-9v3q-5 1-5 5h5v8Z"/></svg>Cite</a>
+ </nav>
+</header>
+
+<figure class="specimen" aria-label="One Gaussian volume and all six orders of three coloured layers" id="comparison">
+ <div class="flightStage">
+  <div class="wings">
+   <div class="plate" data-view="volume" style="--x:50.000000%;--y:4.803241%;--w:35.166667%;--px:50.000000%;--py:0.660211%;--pw:52.916667%">
+    <img src="study-volume.webp" width="800" height="600" alt="Full-colour butterfly in a continuous volume.">
+    <canvas width="800" height="600" tabindex="0" role="img" aria-label="Full-colour butterfly in a continuous volume. Drag or use the arrow keys to rotate all views." aria-describedby="specimenHelp"></canvas>
+    <span class="wingName" aria-hidden="true">Continuous volume</span>
+    <span class="wingWeight" style="--r:31.2000%;--g:31.2000%;--b:31.2000%" aria-hidden="true"><i></i><i></i><i></i></span>
+   </div>
+   <div class="plate" data-view="RGB" style="--x:22.416667%;--y:1.359954%;--w:17.583333%;--px:17.500000%;--py:43.816021%;--pw:30.625000%">
+    <img src="study-RGB.webp" width="800" height="600" alt="Layers from the camera outwards. red, green, blue.">
+    <canvas width="800" height="600" tabindex="0" role="img" aria-label="Layers from the camera outwards. red, green, blue. Drag or use the arrow keys to rotate all views." aria-describedby="specimenHelp"></canvas>
+    <span class="wingName" aria-hidden="true"><b class="pigmentR">R</b> → <b class="pigmentG">G</b> → <b class="pigmentB">B</b></span>
+    <span class="wingWeight" style="--r:60.0000%;--g:24.0000%;--b:9.6000%" aria-hidden="true"><i></i><i></i><i></i></span>
+   </div>
+   <div class="plate" data-view="RBG" style="--x:77.583333%;--y:1.359954%;--w:17.583333%;--px:17.500000%;--py:72.161092%;--pw:30.625000%">
+    <img src="study-RBG.webp" width="800" height="600" alt="Layers from the camera outwards. red, blue, green.">
+    <canvas width="800" height="600" tabindex="0" role="img" aria-label="Layers from the camera outwards. red, blue, green. Drag or use the arrow keys to rotate all views." aria-describedby="specimenHelp"></canvas>
+    <span class="wingName" aria-hidden="true"><b class="pigmentR">R</b> → <b class="pigmentB">B</b> → <b class="pigmentG">G</b></span>
+    <span class="wingWeight" style="--r:60.0000%;--g:9.6000%;--b:24.0000%" aria-hidden="true"><i></i><i></i><i></i></span>
+   </div>
+   <div class="plate" data-view="GBR" style="--x:8.333333%;--y:27.893519%;--w:16.333333%;--px:50.000000%;--py:43.816021%;--pw:30.625000%">
+    <img src="study-GBR.webp" width="800" height="600" alt="Layers from the camera outwards. green, blue, red.">
+    <canvas width="800" height="600" tabindex="0" role="img" aria-label="Layers from the camera outwards. green, blue, red. Drag or use the arrow keys to rotate all views." aria-describedby="specimenHelp"></canvas>
+    <span class="wingName" aria-hidden="true"><b class="pigmentG">G</b> → <b class="pigmentB">B</b> → <b class="pigmentR">R</b></span>
+    <span class="wingWeight" style="--r:9.6000%;--g:60.0000%;--b:24.0000%" aria-hidden="true"><i></i><i></i><i></i></span>
+   </div>
+   <div class="plate" data-view="GRB" style="--x:91.666667%;--y:27.893519%;--w:16.333333%;--px:50.000000%;--py:72.161092%;--pw:30.625000%">
+    <img src="study-GRB.webp" width="800" height="600" alt="Layers from the camera outwards. green, red, blue.">
+    <canvas width="800" height="600" tabindex="0" role="img" aria-label="Layers from the camera outwards. green, red, blue. Drag or use the arrow keys to rotate all views." aria-describedby="specimenHelp"></canvas>
+    <span class="wingName" aria-hidden="true"><b class="pigmentG">G</b> → <b class="pigmentR">R</b> → <b class="pigmentB">B</b></span>
+    <span class="wingWeight" style="--r:24.0000%;--g:60.0000%;--b:9.6000%" aria-hidden="true"><i></i><i></i><i></i></span>
+   </div>
+   <div class="plate" data-view="BRG" style="--x:22.416667%;--y:50.434028%;--w:17.583333%;--px:82.500000%;--py:43.816021%;--pw:30.625000%">
+    <img src="study-BRG.webp" width="800" height="600" alt="Layers from the camera outwards. blue, red, green.">
+    <canvas width="800" height="600" tabindex="0" role="img" aria-label="Layers from the camera outwards. blue, red, green. Drag or use the arrow keys to rotate all views." aria-describedby="specimenHelp"></canvas>
+    <span class="wingName" aria-hidden="true"><b class="pigmentB">B</b> → <b class="pigmentR">R</b> → <b class="pigmentG">G</b></span>
+    <span class="wingWeight" style="--r:24.0000%;--g:9.6000%;--b:60.0000%" aria-hidden="true"><i></i><i></i><i></i></span>
+   </div>
+   <div class="plate" data-view="BGR" style="--x:77.583333%;--y:50.434028%;--w:17.583333%;--px:82.500000%;--py:72.161092%;--pw:30.625000%">
+    <img src="study-BGR.webp" width="800" height="600" alt="Layers from the camera outwards. blue, green, red.">
+    <canvas width="800" height="600" tabindex="0" role="img" aria-label="Layers from the camera outwards. blue, green, red. Drag or use the arrow keys to rotate all views." aria-describedby="specimenHelp"></canvas>
+    <span class="wingName" aria-hidden="true"><b class="pigmentB">B</b> → <b class="pigmentG">G</b> → <b class="pigmentR">R</b></span>
+    <span class="wingWeight" style="--r:9.6000%;--g:24.0000%;--b:60.0000%" aria-hidden="true"><i></i><i></i><i></i></span>
+   </div>
+  </div>
+  <canvas id="scaleFlight" aria-hidden="true" hidden></canvas>
+  <div id="blendFacts" hidden>
+   <div class="orderKey">
+    <h3>Individual orders</h3>
+    <div id="orderList"></div>
+    <p>No exact match</p>
+   </div>
+   <div class="meanKey">
+    <h3>Equal blend</h3>
+    <div id="pairBars"></div>
+    <p>Exact match</p>
+   </div>
+  </div>
+  <video id="flight" aria-hidden="true" muted playsinline preload="none" hidden></video>
+ </div>
+ <figcaption>
+  <div class="readingKey">
+   <p class="flightCue first" aria-hidden="true"><strong>One volume</strong><br>Red, green and blue mix at every depth.</p>
+   <p class="flightCue second" aria-hidden="true"><strong>Six orders, six different colours</strong><br>Each stack favours the colour at the front.</p>
+   <div id="blendCue" hidden>
+    <p class="weights"><strong id="meanTitle">Averaging the six pictures</strong></p>
+    <p class="weights" id="meanLine"></p>
+    <div class="resultBar" id="meanTrack" aria-hidden="true"><i></i><i></i><i></i></div>
+   </div>
+   <div id="readingKey">
+   <p class="weights">From front to back, the three layers have weights of <strong id="shares">60%, 24% and 9.6%</strong>.</p>
+   <p class="weights">The volume gives each colour <strong id="equalShare">31.2%</strong>. Grey marks the <span id="residual">6.4%</span> transmitted from the background.</p>
+   </div>
+  </div>
+  <div class="controls onlyJS">
+   <label for="specimenOpacity">Opacity of each layer</label>
+   <input type="range" min="5" max="95" value="60" step="1" id="specimenOpacity">
+   <output id="specimenValue" for="specimenOpacity">60%</output>
+  </div>
+  <div class="guide">
+   <span class="onlyJS" id="specimenHelp">Drag to rotate. Select an order to compare.</span>
+   <button type="button" id="average" aria-controls="comparison" class="onlyJS"><svg aria-hidden="true"><use href="#gather"/></svg><span>Average all six</span></button>
+   <button id="replay" aria-controls="flight" class="onlyJS"><svg aria-hidden="true"><use href="#play"/></svg><span>Replay flight</span></button>
+   <button id="specimenReset" class="onlyJS"><svg aria-hidden="true"><use href="#again"/></svg><span>Reset views</span></button>
+   <details><summary>About the views</summary><div class="captionBody">
+    <p>At each point on the wing, three Gaussian clouds have the same density profile. One emits the red component of the wing colour, one the green and one the blue. All three absorb light of every colour.</p>
+    <p>The letters give the order of the layers from the camera outwards. In <strong>R → G → B</strong>, red is nearest to the camera and blue farthest away. The bars always show the contributions in red, green and blue order, with grey for the fraction transmitted from the black background.</p>
+    <p>At 60% opacity, the first layer transmits 40% of the incident light, so the second layer has a weight of 60% of 40%, or 24%. The third has a weight of 60% of the remaining 16%, or 9.6%. In the volume the three clouds share the same 93.6% equally.</p>
+    <p>Over the six orders, each colour occurs twice in each position. Averaging in linear RGB therefore gives each colour exactly its weight in the volume. For clouds with different profiles the required weights can be unequal.</p>
+    <p class="onlyJS">Select a small butterfly or its letters to compare that order on the right with the volume on the left. Select it again to restore the original view. With a butterfly in focus, use the arrow keys to turn it and Home to reset its orientation.</p>
+    <p class="onlyJS"><strong>Average all six</strong> works at any angle or opacity. The final diagram compares the six sets of weights with their mean and the volume. Use <strong>Show six orders</strong> to return to the individual views.</p>
+    <p>The butterfly is a synthetic illustration. All seven views use the same pose, lighting and display conversion. We calculate the weights separately at each point in linear RGB and round the percentages for display. A common exposure and a gradual roll-off of the highlights precede conversion to sRGB. The white around the wings is the page. The moving scales illustrate the averaging, and the settled views show the calculated colours.</p>
+   </div></details>
+  </div>
+  <span class="sr" id="flightStatus" role="status"></span>
+ </figcaption>
+</figure>
+
+
+<div class="prose lead">
+ <p>None of the six small butterflies has the colouring of the large one. One might reasonably suspect that we have drawn the red, green and blue layers in the wrong order. The difficulty with this explanation is that there are only six ways of ordering three layers, and we have tried them all.</p>
+ <p>The three Gaussian clouds that give the large butterfly its colour have identical distributions in depth. Each absorbs some of the light emitted by the other two. Whichever layer we put first, neither of the others can attenuate its light. We can recover the colour exactly by dividing the red and blue layers in the right proportions and arranging the <a href="#five">five pieces</a> in the order red, blue, green, blue, red.</p>
+</div>
+
+<section class="tint" id="overview">
+ <div class="prose">
+  <h2>Overview</h2>
+  <p>We show when no ordering of whole layers can reproduce the colour of overlapping Gaussians. We also show how to recover the exact linear RGB colour in a single stack with <a href="#pieces">at most three extra pieces</a>, however many Gaussians meet the ray.</p>
+  <p class="overview-intro">When a single split brings the colour within the prescribed tolerance, our <a href="#capture">renderer</a> can stop there and save the cost of finding and blending several orders.</p>
+  <div class="levels onlyJS" role="tablist" aria-label="Reading level">
+   <a role="tab" href="#plain" id="tab-plain" aria-selected="false" aria-controls="plain" tabindex="-1">In plain terms</a>
+   <a role="tab" href="#account" id="tab-account" aria-selected="true" aria-controls="account">Main results</a>
+   <a role="tab" href="#abstract" id="tab-abstract" aria-selected="false" aria-controls="abstract" tabindex="-1">Mathematical summary</a>
+  </div>
+  <div id="plain" role="tabpanel" aria-labelledby="tab-plain" tabindex="0">
+   <h3 class="noJS">In plain terms</h3>
+   <p>In Gaussian splatting we build up a picture from a large number of small clouds of colour. The density of each cloud is greatest at its centre and falls away on either side in the shape of the familiar Gaussian bell curve.</p>
+   <p>Seen through a camera, a cloud leaves a soft oval on the image. Several such ovals may cover the same pixel. The usual procedure is to sort them by depth and work out how much of each we can see through the ones in front of it.</p>
+   <h3>Two clouds on the same line of sight</h3>
+   <p>Set aside the green in the <a href="#comparison">butterfly</a> for a moment. Suppose we have a red cloud and a blue one, identical in every respect save their colour, and that each lets through half the light falling on it. Together they let through a quarter. They share the remaining three quarters equally, which gives each colour a weight of three eighths.</p>
+   <p>If we draw red in front, it takes half the available weight, or four eighths. Blue takes half of what is left, or two eighths. <a href="#experiment">Exchanging the two layers</a> exchanges the numbers. We are an eighth out in each colour either way.</p>
+   <p>Now put part of the red in front of the blue and the rest behind it. If the front piece lets three quarters of the light through, blue has exactly the weight we wanted, half of three quarters. The rear piece must let two thirds through, since three quarters of two thirds is the original half. Between them the red pieces account for two eighths at the front and one at the back.</p>
+   <h3>The choice of layer to split</h3>
+   <p>Back on the wing, we could divide the green cloud into 98 fainter clouds and keep red and blue whole. We would then have <a href="#many">a hundred layers</a> to arrange. For all that apparent freedom, either red is in front of blue or blue is in front of red. The two cannot have equal weight, wherever we put the green layers.</p>
+   <p>By leaving green alone and dividing red and blue in two, we can recover the original colour with just <a href="#five">five pieces</a>. There is also a way to do it without making any cuts. Across the six pictures each colour comes first twice, second twice and last twice. The <em>average</em> therefore gives each colour exactly a third of the total weight, provided we average the light before converting it for display. This equal weighting depends on the symmetry of the example.</p>
+   <p class="onlyJS">Select <a href="#average">Average all six</a> above to see the result, or <strong>Show six orders</strong> to compare the individual pictures again.</p>
+   <h3>Beyond the butterfly</h3>
+   <p>With ten distinct clouds there are already more than three million orders. Sometimes we can <a href="#pair">rule them all out</a> by considering just two clouds, provided we allow for how much light the others absorb and how far their own colours can conceal the error. If that comparison is inconclusive, the <a href="#orders">general test</a> allows further comparisons.</p>
+   <p>There is a useful limit to the number of cuts. However many clouds contribute to a pixel, <a href="#pieces">three additional pieces suffice</a> to reproduce its red, green and blue values exactly. We can even specify one cloud that is to remain whole. The next pixel may require a different arrangement, so the result gives us no single set of cuts to make in a three-dimensional scene. The <a href="#ray-map">map of a captured scene</a> shows how the minimum varies from pixel to pixel at a fixed tolerance.</p>
+  </div>
+<div id="account" role="tabpanel" aria-labelledby="tab-account" tabindex="0">
+   <h3 class="noJS">Research overview</h3>
+   <p>Consider one of the three Gaussian clouds in isolation. Along a given line of sight, a layer with the same source colour and opacity gives exactly the same result, whatever lies behind it. Replacing all three clouds in this way still transmits precisely the right amount of light from the background. It changes how much of the light emitted by each cloud reaches the observer.</p>
+   <p>Let <i>q</i> be the fraction of light transmitted by each cloud in the <a href="#comparison">butterfly</a>. Together they transmit <i>q</i><sup>3</sup>, and by symmetry each colour has weight (1&nbsp;−&nbsp;<i>q</i><sup>3</sup>)/3. In a stack the corresponding weights, starting with the layer nearest the camera, are 1&nbsp;−&nbsp;<i>q</i>, <i>q</i>(1&nbsp;−&nbsp;<i>q</i>) and <i>q</i><sup>2</sup>(1&nbsp;−&nbsp;<i>q</i>). These are distinct for 0&nbsp;&lt;&nbsp;<i>q</i>&nbsp;&lt;&nbsp;1. At any point where all three colour components are positive, no ordering of the layers can give the colour of the volume.</p>
+   <h3>The best possible order</h3>
+   <p>In Gaussian splatting, sorting the layers separately at each pixel gives us more latitude. To establish what even a perfect sorting rule could achieve, we allow it to know the full density profiles along the ray and the very colour it is meant to reproduce. It must use each layer once, with the same order for every channel.</p>
+   <p>The coefficient of a layer’s source colour in the composite is its <em>gain</em>. Once we specify the gain, we can calculate the transmission immediately in front of the layer and immediately behind it. The difference is the gain itself. We thus have an <a href="#intervals">interval packing problem</a>. We need gains that reproduce the colour to within the prescribed tolerance and whose intervals fit together without gaps or overlaps.</p>
+   <p>Each pair of intervals can occur in either of two relative orders. If <a href="#many">both alternatives</a> force the error above the tolerance, we have excluded every permutation by considering a single pair. This can happen even among arbitrarily many distinct profiles. The error bound takes account of both the absorption and the colours of the remaining profiles. If it does not exceed the tolerance, the test is inconclusive.</p>
+   <h3>Splitting and averaging</h3>
+   <p>We can divide a layer into pieces of the same colour and distribute its optical depth among them. With <i>n</i> profiles and <i>d</i> colour channels, <a href="#pieces"><i>n</i> + min(<i>d</i>, <i>n</i> − 1) pieces</a> suffice for exact colour on one ray, and this bound is sharp. No profile need occur more than twice, and any one specified in advance can remain whole. To preserve every individual gain we may need 2<i>n</i> − 1 pieces.</p>
+   <p>Averaging the six butterflies in linear RGB also recovers the original colour, since each colour occupies each position twice. For unequal profiles the weights may have to change, but <a href="#hull">a blend of at most four orders</a> always suffices in RGB. The <a href="#four">four-colour example</a> requires all four, or seven pieces in a single stack.</p>
+   <p>Splitting one layer is equivalent to blending two orders that differ only in the position of that layer. A general blend of two orders has no such restriction. On some <a href="#capture">rays from a captured scene</a>, a blend of two orders meets the tolerance even though every possible split of a single layer fails.</p>
+  </div>
+  <div id="abstract" role="tabpanel" aria-labelledby="tab-abstract" tabindex="0">
+   <h3 class="noJS">Mathematical summary</h3>
+   <p>On a finite ray [<i>a</i>, <i>b</i>] take <i>n</i> continuous nonnegative absorption profiles <i>ρ</i><sub>i</sub> of positive optical depth. Each emits <i>ρ</i><sub>i</sub><i>c</i><sub>i</sub>, with a constant source colour <i>c</i><sub>i</sub> in [0, 1]<sup><i>d</i></sup>. For an observer at <i>a</i>, the cumulative transmission, final transmission and isolated opacity of profile <i>i</i> are given by</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>exp</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><msubsup><mo>∫</mo><mi>a</mi><mi>z</mi></msubsup><msub><mi>ρ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">u_i(z)=\exp\!\left(-\int_a^z \rho_i(y)\,dy\right),</annotation></semantics></math></div>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>=</mo><msub><mi>u</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>α</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">t_i=u_i(b),\qquad\alpha_i=1-t_i.</annotation></semantics></math></div>
+   <p>Let <i>C</i> have the source colours as its columns. The gain of profile <i>i</i> in the volume and that of its layer in a permutation <i>π</i> are, respectively,</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><msub><mi>ρ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><munder><mo>∏</mo><mi>j</mi></munder><msub><mi>u</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>z</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">w_i=\int_a^b \rho_i(z)\prod_j u_j(z)\,dz,</annotation></semantics></math></div>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>x</mi><mi>i</mi><mi>π</mi></msubsup><mo>=</mo><msub><mi>α</mi><mi>i</mi></msub><munder><mo>∏</mo><mrow><mi>j</mi><msub><mo>≺</mo><mi>π</mi></msub><mi>i</mi></mrow></munder><msub><mi>t</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">x_i^\pi=\alpha_i\prod_{j\prec_\pi i}t_j.</annotation></semantics></math></div>
+   <p>The fixed background contributes equally to both images. Measuring the maximum channel error before the display transfer and using one permutation for all channels, we obtain</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><munder><mo>min</mo><mi>π</mi></munder><msub><mrow><mo stretchy="true" form="prefix">∥</mo><mi>C</mi><msup><mi>x</mi><mi>π</mi></msup><mo>−</mo><mi>C</mi><mi>w</mi><mo stretchy="true" form="postfix">∥</mo></mrow><mi>∞</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">E=\min_{\pi}\left\| Cx^\pi-Cw\right\|_\infty.</annotation></semantics></math></div>
+   <p>An order exists at tolerance <i>ε</i> precisely when <i>E</i> ≤ <i>ε</i>. The <a href="#packing-proof">interval criterion</a> expresses this condition as a disjunctive linear system. If the system is infeasible, a finite tree of pairwise comparisons certifies this, with nonnegative rational separating multipliers at its leaves. For unequal profiles whose colours are sufficiently distinguishable, the <a href="#pair-proof">overlap bound</a> can give a certificate with just two leaves.</p>
+   <p>Since <i>w</i> lies in the convex hull of the ordered gains, its projection <i>Cw</i> is a convex combination of at most <i>d</i> + 1 ordered colours. For a single stack we can vary the gains within this hull while holding <i>Cw</i> fixed. At an extreme point of the resulting section, the tight subset constraints partition the labels into at least max(1, <i>n</i> − <i>d</i>) blocks. Keeping one label whole in each block gives the sharp bound on the number of freely placed pieces,</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mo>+</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>d</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">B(n,d)=n+\min\{d,n-1\}.</annotation></semantics></math></div>
+   <p>There are strictly positive Gaussian profiles for which this many pieces are necessary even at tolerance 1 / [8(min{<i>d</i>, <i>n</i> − 1} + 1)(<i>d</i> + 1)]. In RGB, with at least four profiles, this tolerance is 1/128.</p>
+  </div>
+
+  <h3 id="strategy">Contents</h3>
+  <ol class="roadmap">
+   <li><a href="#orders">A single camera ray</a> and the interval criterion for a common order.</li>
+   <li><a href="#pair">Failure of every order</a> and the effect of colour cancellation.</li>
+   <li><a href="#pieces">Splitting a layer</a> and the sharp bound on the number of pieces.</li>
+   <li><a href="#four">Four colours, seven pieces</a> and the corresponding optimum for blends.</li>
+   <li><a href="#capture">A captured scene</a> with the minimum number of pieces and orders for each recorded ray in two crops.</li>
+  </ol>
+ </div>
+</section>
+<section id="orders">
+ <div class="prose">
+  <h2>I. A single camera ray</h2>
+  <p>Consider two Gaussian clouds of the same shape, centred at the same point on a camera ray. One emits pure red, the other pure blue, and each has opacity ½ in isolation. Together they transmit ¼ of the light from the background. Since the clouds have identical densities at every depth, they share the remaining ¾ equally. In a stack the first layer takes ½ and leaves the second with ¼.</p>
+ </div>
+ <figure id="experiment" tabindex="-1" class="instrument" aria-label="Order and split two layers on the same ray">
+  <div class="apparatus onlyJS">
+   <div class="model">
+    <canvas width="1536" height="864" id="picture" role="img" aria-label="A camera looks through red and blue layers."></canvas>
+    <p id="order">From the camera · Red · Blue</p>
+   </div>
+   <div class="samples">
+    <div><div class="paint" id="refColour"></div><strong>Volume</strong><span id="reference">R 3/8 B 3/8</span></div>
+    <div><div class="paint" id="stackColour"></div><strong id="method">Red first</strong><span id="result">R 4/8 B 2/8</span></div>
+   </div>
+  </div>
+  <fieldset class="choices modes onlyJS"><legend class="sr">Layer order</legend>
+   <label><input type="radio" name="mode" value="red" checked><span>Red first</span></label>
+   <label><input type="radio" name="mode" value="blue"><span>Blue first</span></label>
+   <label><input type="radio" name="mode" value="split"><span>Split red</span></label>
+  </fieldset>
+  <div class="controls onlyJS"><label for="opacity">Opacity of each cloud</label>
+   <input type="range" id="opacity" min="1" max="99" value="50" step="1"><output id="alpha" for="opacity">50%</output>
+   <button type="button" id="reset"><svg aria-hidden="true"><use href="#again"/></svg>Reset</button>
+  </div>
+  <figcaption><output id="report" class="onlyJS" aria-live="polite" aria-atomic="true"></output>
+   <p>The camera is on the left. R and B give the linear red and blue values over a black background. The green component is zero.</p>
+   <noscript><p>In the red-first order the weights are 4/8 red and 2/8 blue. The two weights exchange places for blue first. Splitting red around blue gives exactly 3/8 of each colour.</p></noscript>
+  </figcaption>
+ </figure>
+ <div class="prose">
+  <h3>From contributions to an order</h3>
+  <p>There is a convenient way of recovering the position of a layer from its contribution to the image. Call the coefficient of its source colour its <em>gain</em>. If the opacity is <i>α</i> and the required gain is <i>x</i>, the transmission up to the layer must be <i>x</i>/<i>α</i>. Immediately behind it the transmission is <i>x</i>/<i>α</i> − <i>x</i>. The layer therefore occupies an interval of length <i>x</i> on a scale of transmission.</p>
+  <p>For red to have gain 3/8 at opacity ½, the transmission must fall from ¾ to ⅜. Blue requires precisely the same interval. Two successive layers cannot both occupy it. As we increase the permitted error, the intervals can move apart until, at ⅛, they just touch.</p>
+ </div>
+ <figure class="paperFigure" id="intervals">
+  <div class="diagram onlyJS"><svg id="packing" role="img" aria-label="Comparison of transmission intervals for desired gains and a red-first stack"></svg></div>
+  <div class="controls onlyJS">
+   <label for="tolerance">Allowed channel error</label><input id="tolerance" type="range" min="0" max="16" value="0" step="1"><output id="eps" for="tolerance">0</output>
+   <button id="boundary" type="button">Set to ⅛</button>
+  </div>
+  <figcaption><p id="packingResult" aria-live="polite">The volume requires two overlapping intervals. Neither whole order fits.</p>
+   <p>Read from high transmission to low. The upper rows give red as much weight as the tolerance permits, up to ½, while keeping their sum at ¾. The lower row shows the actual red-first stack.</p>
+  </figcaption>
+ </figure>
+ <div class="prose">
+  <details id="packing-proof"><summary>The exact order criterion and its proof</summary>
+   <p>Let <i>t</i><sub>i</sub> be the transmission of layer <i>i</i> in isolation and <i>α</i><sub>i</sub> = 1 − <i>t</i><sub>i</sub>. Let <i>T</i> be the product of the transmissions, <i>A</i> = 1 − <i>T</i> the total absorption, <i>C</i> the matrix of colours, and <i>V</i> the volume foreground. A permutation fits the closed tolerance <i>ε</i> precisely when some gains satisfy</p>
+   <div class="equations"><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>x</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>α</mi><mi>i</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mi>A</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">0\leq x_i\leq\alpha_i,\quad\sum_i x_i=A,</annotation></semantics></math></div><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi>C</mi><mi>x</mi><mo>−</mo><mi>V</mi><msub><mo stretchy="false" form="postfix">∥</mo><mi>∞</mi></msub><mo>≤</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">\|Cx-V\|_\infty\leq\varepsilon</annotation></semantics></math></div></div>
+   <p>and every unordered pair satisfies at least one of</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mo>≤</mo><msub><mi>t</mi><mi>i</mi></msub><msub><mi>α</mi><mi>j</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mspace width="1.0em"></mspace><mtext mathvariant="normal">or</mtext><mspace width="1.0em"></mspace><msub><mi>α</mi><mi>j</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>≤</mo><msub><mi>t</mi><mi>j</mi></msub><msub><mi>α</mi><mi>i</mi></msub><msub><mi>x</mi><mi>j</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\alpha_i x_j \leq t_i\alpha_j x_i \quad\text{or}\quad \alpha_j x_i\leq t_j\alpha_i x_j.</annotation></semantics></math></div>
+   <p>Write <i>r</i><sub>i</sub> = <i>x</i><sub>i</sub>/<i>α</i><sub>i</sub>. Every valid order satisfies these conditions because a later layer receives at most the transmission left by an earlier one.</p>
+   <p>Conversely, sort the positive gains by decreasing <i>r</i><sub>i</sub>. Two positive values cannot tie, since each <i>t</i><sub>i</sub> is strictly less than one. In that order, each successive incoming transmission is at most the previous outgoing one. The gains can therefore sum to at most one minus the product of transmissions of the positive-gain labels.</p>
+   <p>That upper bound is at most <i>A</i>. Equality in the sum forces every label to occur, the first incoming value to be one and each later incoming value to equal the preceding outgoing value. These are exactly the gains of the reconstructed permutation.</p>
+  </details>
+  <p>With the red and blue primaries, measuring the two channels tells us both gains. In general, several choices of gains may give the same colour. The criterion allows any of them within the tolerance, provided a single permutation works for all channels.</p>
+ </div>
+</section>
+<section id="pair" class="tint">
+ <div class="prose">
+  <h2>II. Failure of every order</h2>
+  <p>For each pair of layers, one of the two inequalities above must hold. Suppose we choose one and find that, together with the colour bounds, it implies a contradiction. This disposes of every permutation in which the pair occurs in that order, regardless of the positions of the other layers.</p>
+  <p>We can record the argument as a tree. Each fork fixes the relative order of two layers, and at each leaf a nonnegative weighted sum of the inequalities gives a contradiction. Such a tree always exists when no order fits. It can be very large, but in the following example it has just two leaves.</p>
+  <h3 id="many">A hundred layers on the butterfly’s wing</h3>
+  <p>Return to the butterfly at 60% opacity per colour. Divide the density of the green Gaussian equally among any number of coincident green Gaussians, leaving red and blue whole. This makes no difference to the volume. It gives us a great many more ways of ordering the layers.</p>
+  <p>Each point in the diagram gives the weights of red and blue for one sequence of colours. The volume requires 31.2% of each. As the number of green layers increases, the points become more closely spaced, but the gap about the target remains.</p>
+ </div>
+ <figure class="paperFigure" id="gap">
+  <div class="gapGraph onlyJS">
+   <div class="diagram"><svg id="gapPlot" role="img" aria-label="The volume lies between two separated sets of red and blue weights."></svg></div>
+   <div class="gapReadout">
+    <div class="controls">
+     <label for="nLayers">Whole layers</label>
+     <output id="nLayersN" for="nLayers">10</output>
+     <input type="range" min="3" max="100" step="1" value="10" id="nLayers">
+    </div>
+    <div class="layerCounts" aria-label="Two whole primary layers and the remaining green layers"><b class="pigmentR">1 red</b><b class="pigmentG" id="greenCount">8 green</b><b class="pigmentB">1 blue</b></div>
+    <div class="layerStops" role="group" aria-label="Choose a layer count">
+     <button type="button" data-count="3">3</button><button type="button" data-count="10">10</button><button type="button" data-count="50">50</button><button type="button" data-count="100">100</button>
+    </div>
+    <p id="gapResult" aria-live="polite"></p>
+    <p class="gapKey">The diamond marks the volume. The shaded square contains no order.</p>
+   </div>
+  </div>
+  <noscript><p>With 100 layers, none of the 100 × 99 = 9,900 possible placements of red and blue reaches the target.</p></noscript>
+  <figcaption>Since the green layers are interchangeable, placing red and blue determines the sequence. There are <i>n</i>(<i>n</i> − 1) such sequences for any finite <i>n</i> ≥ 3.</figcaption>
+ </figure>
+ <div class="prose">
+  <p>Suppose red precedes blue. Any green layers in front of red attenuate both colours equally. Red itself transmits only 40% of the light, and any green layers between red and blue reduce the contribution of blue still further. The weight of blue is therefore at most 40% of that of red. If blue comes first, the weight of red is at most 40% of that of blue. Neither arrangement can give equal positive weights. This excludes an exact match wherever the wing has both red and blue components.</p>
+  <details id="gap-proof"><summary>A lower bound on the error</summary>
+   <p>Let <i>m</i> = <i>n</i> − 2. Each green layer transmits (2/5)<sup>1/<i>m</i></sup>. The product remains 2/5. If the earlier primary has weight <i>x</i> and the later one has weight <i>y</i>, then <i>y</i> ≤ (2/5)<i>x</i>. Write <i>w</i> = 39/125 for their common target. If both weights are within <i>e</i> of <i>w</i>, then</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>−</mo><mi>e</mi><mo>≤</mo><mi>y</mi><mo>≤</mo><mfrac displaystyle="false"><mn>2</mn><mn>5</mn></mfrac><mi>x</mi><mo>≤</mo><mfrac displaystyle="false"><mn>2</mn><mn>5</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>+</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">w-e\le y\le\tfrac25 x\le\tfrac25(w+e).</annotation></semantics></math></div>
+   <p>It follows that <i>e</i> ≥ 3<i>w</i>/7 = 117/875, or about 13.37 percentage points. The shaded square is the open region excluded by this bound on the weights. For red and blue source intensities <i>r</i> and <i>b</i> in linear RGB, the maximum channel error is at least (117/875) min{<i>r</i>, <i>b</i>}.</p>
+   <p>The same obstruction can occur even when all the Gaussian profiles are distinct.</p>
+  </details>
+  <p>The difficulty with the hundred layers lies in our choice of which Gaussian to divide. If we leave green whole and divide red and blue into two pieces each, five pieces suffice.</p>
+  <details id="five"><summary>An exact stack of five pieces</summary>
+   <p>For the original three clouds at 60% opacity, take the pieces in the following order from the camera outwards. The fraction under each piece is its transmission.</p>
+   <ol class="fiveStack" aria-label="Five pieces, from the camera outwards">
+    <li><b class="pigmentR">Red</b>26/35</li>
+    <li><b class="pigmentB">Blue</b>7/10</li>
+    <li><b class="pigmentG">Green</b>2/5</li>
+    <li><b class="pigmentB">Blue</b>4/7</li>
+    <li><b class="pigmentR">Red</b>7/13</li>
+   </ol>
+   <p>The transmissions of the two red pieces multiply to 2/5, as do those of the two blue pieces, preserving the optical depth of each cloud. Starting at 1, the cumulative transmission falls successively to</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>26</mn><mn>35</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>13</mn><mn>25</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>26</mn><mn>125</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>104</mn><mn>875</mn></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><mn>8</mn><mn>125</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{26}{35},\quad\frac{13}{25},\quad\frac{26}{125},\quad\frac{104}{875},\quad\frac{8}{125}.</annotation></semantics></math></div>
+   <p>The decrease at each step is the gain of that piece. Adding the decreases belonging to each colour gives exactly 39/125, or 31.2%, for each of red, green and blue.</p>
+   <p>With four pieces, at least two of the original clouds would have to remain whole. The 40% argument applies to whichever pair we keep, so five pieces are necessary wherever all three colour components are positive. The <a href="#pieces">general bound</a> allows arbitrary profiles on a single ray.</p>
+  </details>
+  <details id="pair-proof"><summary>A quantitative certificate for unequal profiles</summary>
+   <p>Fix 0 ≤ <i>γ</i> ≤ 1. Suppose profiles <i>i</i> and <i>j</i> contribute at least the nonnegative shares <i>s</i><sub>i</sub> and <i>s</i><sub>j</sub> of their combined density at every depth. Suppose also that each of the two labels has a channel in which its own coefficient is at least 1 − <i>γ</i> and all others have coefficient at most <i>γ</i>.</p>
+   <p>Let <i>Z</i> be the product of the remaining transmissions and <i>Δ</i> = 1 − <i>t</i><sub>i</sub><i>t</i><sub>j</sub>. Choose any nonnegative <i>β</i> satisfying</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≤</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>Δ</mi><msub><mi>s</mi><mi>j</mi></msub><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><msub><mi>α</mi><mi>j</mi></msub><mo>,</mo><mspace width="0.222em"></mspace><mi>Δ</mi><msub><mi>s</mi><mi>i</mi></msub><mo>−</mo><msub><mi>t</mi><mi>j</mi></msub><msub><mi>α</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\beta\leq\min\{\Delta s_j-t_i\alpha_j,\ \Delta s_i-t_j\alpha_i\}.</annotation></semantics></math></div>
+   <p>The best possible maximum channel error satisfies</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>≥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>Z</mi><mi>β</mi><mo>−</mo><mi>γ</mi><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">E\geq (1-\gamma)Z\beta-\gamma A.</annotation></semantics></math></div>
+   <p>To see the first branch, put <i>m</i> = <i>w</i><sub>i</sub> + <i>w</i><sub>j</sub>. Integration gives <i>m</i> ≥ <i>ZΔ</i> and <i>w</i><sub>j</sub> ≥ <i>s</i><sub>j</sub><i>m</i>. The linear form <i>α</i><sub>i</sub><i>w</i><sub>j</sub> − <i>t</i><sub>i</sub><i>α</i><sub>j</sub><i>w</i><sub>i</sub> is at least <i>βZΔ</i> in the volume and at most zero when <i>i</i> comes first.</p>
+   <p>For a stack with error <i>e</i>, write each identifying channel as 1 − <i>γ</i> times its label indicator plus a residual with entries in [0, <i>γ</i>]. Each gain vector has nonnegative entries summing to <i>A</i>, so the residual can shift a channel by at most <i>γA</i>. Hence, for either label <i>k</i>,</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>x</mi><mi>k</mi></msub><mo>−</mo><msub><mi>w</mi><mi>k</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>e</mi><mo>+</mo><mi>γ</mi><mi>A</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">(1-\gamma)|x_k-w_k|\le e+\gamma A.</annotation></semantics></math></div>
+   <p>The absolute coefficients of the linear form sum to <i>Δ</i>. Multiplying the required gap by 1 − <i>γ</i> therefore gives</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>γ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>β</mi><mi>Z</mi><mi>Δ</mi><mo>≤</mo><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo>+</mo><mi>γ</mi><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">(1-\gamma)\beta Z\Delta\le\Delta(e+\gamma A).</annotation></semantics></math></div>
+   <p>Divide by <i>Δ</i> and exchange the labels for the other branch. Each leaf can be certified using at most four nonzero rational multipliers.</p>
+   <p>This test excludes only tolerances <em>strictly below</em> the bound. If the hypotheses fail or the bound is too small, the existence of a fitting order remains open.</p>
+  </details>
+  <h3>Cancellation of gain errors</h3>
+  <p>The butterfly is particularly convenient in one respect. Each cloud contributes to just one colour channel, so an error in its gain is immediately apparent. To see what can happen otherwise, add a third cloud, P, to the red and blue clouds of Section I. Give all three the same profile and opacity ½, and vary the colour of P from pure blue to pure red. The volume gives each cloud a gain of 7/24, whereas the three positions in any order have gains ½, ¼ and ⅛.</p>
+ </div>
+ <figure class="paperFigure" id="cancellation">
+  <div class="diagram onlyJS"><svg id="cancelPlot" role="img" aria-label="Best colour error over six orders as the red fraction of the third colour varies"></svg></div>
+  <div class="controls onlyJS">
+   <label for="pigment">Set the red fraction</label><input id="pigment" type="range" min="0" max="100" value="20" step="1"><output for="pigment" id="pigmentN">20%</output>
+   <button type="button" id="toMid">Set to ½</button>
+  </div>
+  <figcaption><p id="cancelResult" aria-live="polite">At 20% red, order PRB is exact. At 50% red the smallest possible error is 1/16.</p>
+   <p>The thin curves trace individual orders. The purple curve is the least error at each colour. P has no green component and its blue fraction is the complement of its red fraction.</p>
+  </figcaption>
+ </figure>
+ <div class="prose">
+  <details><summary>Exact cancellation in order PRB</summary>
+   <p>At P = (1/5, 0, 4/5), the respective gain errors are 5/24, −1/24 and −4/24. Their colour contributions sum to zero, since</p>
+   <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>P</mi><mi>R</mi><mi>B</mi></mrow></msub><mo>−</mo><mi>V</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>P</mi><mo>−</mo><mi>R</mi><mo>−</mo><mn>4</mn><mi>B</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>24</mn><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">L_{PRB}-V=(5P-R-4B)/24=0.</annotation></semantics></math></div>
+   <p>Although all three gains differ from those in the volume, their errors cancel in both channels. At the midpoint P = (R + B)/2 the two best orders put P first and have errors of opposite signs, each of magnitude 1/16.</p>
+  </details>
+  <h3 id="hull">The convex hull of the ordered colours</h3>
+  <p>The sum of the gains of any subset of clouds cannot exceed the amount they would absorb in isolation. To maximise a linear function of the gains, order the clouds by decreasing coefficient. Every initial segment of that order attains its absorption bound, so the resulting value is at least as large as that of the volume. This holds for every linear function. It follows that the volume gains lie in the convex hull of the ordered gains.</p>
+  <p>Since colour is a linear function of the gains, Carathéodory’s theorem gives an exact weighted average of at most <i>d</i> + 1 orders in <i>d</i> channels. In RGB we need at most four. The orders and their weights may vary from ray to ray, but the weights on a given ray must be the same for all three channels.</p>
+  <p>The butterfly uses six orders to display the symmetry. The three cyclic orders RGB, GBR and BRG would have done as well. Any linear inequality satisfied by all the orders is also satisfied by their average. This is why our proof of failure treats the two relative positions of red and blue separately.</p>
+ </div>
+</section>
+<section id="pieces">
+ <div class="prose">
+  <h2>III. Splitting a layer</h2>
+  <p>We can place part of the red layer in front of blue and the remainder behind it in a single stack. Each piece retains the original source colour and takes a positive share of its optical depth. Optical depths add, so the transmissions of the pieces of a layer must multiply to the transmission of the original layer.</p>
+  <p>For the two half-opaque clouds, blue must have a gain of ⅜. It absorbs half the light incident upon it, so we put a red piece of transmission ¾ in front of it. The red piece behind blue must then transmit ⅔, since ¾ × ⅔ = ½.</p>
+ </div>
+ <figure class="paperFigure" id="allocation">
+  <div class="diagram onlyJS"><svg id="splitPlot" role="img" aria-label="Three pieces absorb two red, three blue and one red eighths. Two eighths pass through."></svg></div>
+  <div class="controls onlyJS">
+   <label for="front">Front red transmission</label>
+   <input id="front" type="range" min="50" max="100" step="1" value="75"><output id="frontN" for="front">¾</output>
+   <button id="solve" type="button">Match volume</button>
+  </div>
+  <figcaption><p id="splitResult" aria-live="polite">The first red piece gets 2/8, blue gets 3/8 and the final red piece gets 1/8. Two eighths pass through.</p>
+   <p>The two red transmissions multiply to ½ throughout. At either end of the scale one red piece disappears.</p></figcaption>
+ </figure>
+ <div class="prose">
+  <h3>The sharp bound for colour</h3>
+  <p>For <i>n</i> profiles of positive optical depth and <i>d</i> colour channels, the least number of pieces sufficient to reproduce the colour of every such ray is</p>
+  <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mo>+</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>d</mi><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">B(n,d)=n+\min\{d,n-1\}.</annotation></semantics></math></div>
+  <p>We may specify in advance one layer to be kept whole. Each of the others need occur at most twice. For one, two, three and four profiles the RGB bounds are 1, 3, 5 and 7 pieces respectively. From four profiles onwards the bound is <i>n</i> + 3.</p>
+  <details><summary>The bound at fixed colour</summary>
+   <p>For any subset of labels, its total gain cannot exceed its isolated absorption. Call the subset tight if it reaches that bound. The whole set is tight. Positive optical depths force any two tight sets to be nested, so the tight sets form a chain.</p>
+   <p>Among feasible gains giving the target colour, take a point with as many tight sets as possible. If the chain has fewer than <i>n</i> − <i>d</i> nonempty members, a nonzero perturbation preserves the colour and every tight sum. Follow that direction until another inequality becomes tight, contradicting maximality.</p>
+   <p>The chain partitions the labels into at least max(1, <i>n</i> − <i>d</i>) consecutive blocks. Inside a block of size <i>m</i>, a gain-preserving construction uses at most 2<i>m</i> − 1 pieces, leaving any one specified label intact. Adding these bounds saves one piece per block. Positive Gaussian examples attain the resulting count even at a small positive tolerance.</p>
+  </details>
+  <p>If we were to insist on reproducing the gain of every cloud, we might need 2<i>n</i> − 1 pieces. The saving comes from being able to vary the gains without altering the observed colour. Both constructions allow us to place the pieces freely on one ray. They give no guarantee that the same cuts will work on a neighbouring ray.</p>
+ </div>
+</section>
+<section id="four" class="tint">
+ <div class="prose">
+  <h2>IV. Four colours, seven pieces</h2>
+  <p>Consider four identical Gaussian profiles of opacity ¾, coloured red, green, blue and black. The black profile emits no light, but absorbs as much as any of the others. Together they transmit 1/256, so symmetry assigns each a gain of 255/1024. Matching the three visible components fixes the gain of black as well, since the gains must sum to the total absorption.</p>
+  <p>At least two of the profiles must remain whole in any stack of six pieces. Of these two, the later can have at most a quarter of the gain of the earlier. They cannot both have gain 255/1024, which accounts for the need for a seventh piece.</p>
+ </div>
+ <figure class="paperFigure" id="frontier">
+  <fieldset class="choices onlyJS"><legend class="sr">Representation</legend>
+   <label><input type="radio" name="strategy" value="stack" checked><span>One stack</span></label>
+   <label><input type="radio" name="strategy" value="blend"><span>Blend of orders</span></label>
+  </fieldset>
+  <div class="diagram onlyJS"><svg id="costPlot" role="img" aria-label="Least maximum channel error for four, five, six and seven pieces"></svg></div>
+  <noscript><picture class="noPlot"><source srcset="errors-small.svg" media="(max-width:500px)"><img src="errors.svg" width="750" alt="Least errors on the four-colour example for both representations."></picture><p>The least errors with four, five, six and seven pieces are respectively 243/1024, 6885/37888, 765/13312 and zero.</p></noscript>
+  <div class="controls onlyJS">
+   <label for="budget" id="unit">Number of pieces</label>
+   <input id="budget" type="range" min="0" max="3" step="1" value="3"><output id="budgetN" for="budget">7</output>
+  </div>
+  <figcaption><p class="orderWord" id="words" aria-label="An attaining arrangement"></p>
+   <p id="optimum" aria-live="polite">Seven pieces give an exact match.</p>
+   <p>The letters give the order from the camera outwards, with K for black. Each point on the graph gives the least attainable maximum error across the three linear RGB channels.</p>
+  </figcaption>
+ </figure>
+ <div class="prose">
+  <details class="witness" id="seven"><summary>Transmissions and gains of the seven pieces</summary>
+   <p>Start with unit transmission. For each piece, multiply the remaining transmission by the middle column. The decrease gives the gain in the last column.</p>
+   <table>
+    <thead><tr><th scope="col">Piece</th><th scope="col">Passes</th><th scope="col">Gain</th></tr></thead>
+    <tbody id="sevenWeights">
+       <tr><th scope="row">Red</th><td>85/112</td><td>1728/7168</td></tr>
+       <tr><th scope="row">Green</th><td>7/10</td><td>1632/7168</td></tr>
+       <tr><th scope="row">Blue</th><td>5/8</td><td>1428/7168</td></tr>
+       <tr><th scope="row">Black</th><td>1/4</td><td>1785/7168</td></tr>
+       <tr><th scope="row">Blue</th><td>2/5</td><td>357/7168</td></tr>
+       <tr><th scope="row">Green</th><td>5/14</td><td>153/7168</td></tr>
+       <tr><th scope="row">Red</th><td>28/85</td><td>57/7168</td></tr>
+      </tbody>
+   </table>
+   <p>For each colour the numerators in the last column sum to 1785, giving a gain of 1785/7168 = 255/1024. Each pair of transmissions belonging to the same colour has product ¼, the transmission of the unsplit black layer.</p>
+  </details>
+  <h3>Averaging complete orders</h3>
+  <p>Averaging the four cyclic rotations of RGBK with equal weights gives each colour one turn in each position. With only three orders at least one colour never comes first, so its gain cannot exceed 192/1024. If that colour is black, the shortfall of at least 63/1024 must be made up by the other three colours between them. At least one channel therefore errs by 21/1024 or more, even when the weights can be chosen freely.</p>
+  <p>The minima of seven pieces and four orders count different operations. Neither count by itself predicts the cost of rendering a frame. To compare the two operations more closely, consider the effect of a single split. We can put the entire layer in the position of its front piece or in that of its rear piece and average those two orders with suitable weights. All the other layers retain their relative order. An unrestricted blend of two orders need satisfy no such condition.</p>
+  <p><a href="examples.json" download="examples.json">Download the exact examples</a></p>
+ </div>
+</section>
+<section id="capture" aria-labelledby="rayTitle">
+ <div class="prose">
+  <h2 id="rayTitle">V. A captured scene</h2>
+  <p>The blue patch to the left of the Christmas tree turns brown when the camera rotates through about 0.00069°. Two splats have exchanged places in the depth sort. We chose this particular view because the change is so conspicuous in the stock renderer. It allows us to distinguish the effect of a change of order from the error that would remain even if we could choose the best order for each pixel.</p>
+ </div>
+ <figure class="rayPlate">
+  <div class="rayFigures">
+   <div class="rayContext">
+    <div class="rayFrame">
+     <img src="rays/tree.png" width="768" height="480" loading="lazy" alt="Captured Christmas tree against a dark wall. The measured patch lies to the left of the lower branches.">
+     <span class="cropWindow"></span>
+    </div>
+    <p>View A <span>768 × 480 pixels</span></p>
+   </div>
+   <div class="rayViews">
+    <span></span><strong>Stock</strong><strong>Volume</strong><strong>Hybrid</strong>
+    <b>A</b>
+    <a class="rayCut" data-cut="A" href="?view=A&amp;x=189&amp;y=238#ray-map" aria-label="Inspect view A, stock gsplat at the selected pixel"><img src="rays/A-stock.png" width="64" height="64" alt="Blue spot in the stock crop from view A."></a>
+    <a class="rayCut" data-cut="A" href="?view=A&amp;x=189&amp;y=238#ray-map" aria-label="Inspect view A, continuous volume at the selected pixel"><img src="rays/A-reference.png" width="64" height="64" alt="Mauve continuous volume in A."></a>
+    <a class="rayCut" data-cut="A" href="?view=A&amp;x=189&amp;y=238#ray-map" aria-label="Inspect view A, hybrid renderer at the selected pixel"><img src="rays/A-hybrid.png" width="64" height="64" alt="Hybrid rendering close to the volume in A."></a>
+    <b>B</b>
+    <a class="rayCut" data-cut="B" href="?view=B&amp;x=189&amp;y=238#ray-map" aria-label="Inspect view B, stock gsplat at the selected pixel"><img src="rays/B-stock.png" width="64" height="64" alt="Brown spot in the stock crop after the small rotation."></a>
+    <a class="rayCut" data-cut="B" href="?view=B&amp;x=189&amp;y=238#ray-map" aria-label="Inspect view B, continuous volume at the selected pixel"><img src="rays/B-reference.png" width="64" height="64" alt="Nearly unchanged continuous volume in B."></a>
+    <a class="rayCut" data-cut="B" href="?view=B&amp;x=189&amp;y=238#ray-map" aria-label="Inspect view B, hybrid renderer at the selected pixel"><img src="rays/B-hybrid.png" width="64" height="64" alt="Nearly unchanged hybrid rendering in B."></a>
+   </div>
+  </div>
+  <figcaption>The same 64 × 64 crop in views A and B. At pixel (189, 238) the largest change in a linear RGB channel is 0.231883 for stock gsplat, 0.000070 for the continuous volume and 0.000098 for the hybrid renderer. The images use the sRGB display transfer. <span class="onlyJS">Select a point in any crop to inspect that ray.</span></figcaption>
+ </figure>
+ <div class="prose">
+  <p>Suppose we were to keep the relative order of the two splats fixed across the two views. This could remove the abrupt change in colour. In view A, however, the red component at (189, 238) is at most 0.153924 if splat 1237 precedes splat 109, and at least 0.349228 if 109 precedes 1237. The volume gives 0.251555. Regardless of where the other four splats go, this one comparison excludes all 720 orders at tolerance 0.01.</p>
+  <figure class="redGap" aria-label="No whole order can reach the target red intensity in view A at pixel 189, 238.">
+   <div class="gapLabels"><span>1237 first<br><strong>≤ 0.153924</strong></span><span>Target<br><strong>0.251555</strong></span><span>109 first<br><strong>≥ 0.349228</strong></span></div>
+   <div class="gapRule"><span></span><span></span><i></i></div>
+   <figcaption>Red intensity on a linear scale from 0 to 0.5. The narrow middle band allows an error of 0.01 on either side of the target. Both relative orders of the pair fall outside it.</figcaption>
+  </figure>
+  <h3 id="ray-map">Minimum numbers of pieces and orders</h3>
+  <p>For each ray in the two crops we determined both the fewest extra pieces needed in a single stack and the fewest whole orders needed in a blend. In both cases we allowed an absolute error of at most 0.01 in each linear RGB channel. The reference is the continuous volume obtained by matching each recorded splat’s opacity on that ray. These errors tell us how well the layers reproduce that volume. They do not measure agreement with a photograph.</p>
+ </div>
+ <figure id="rayExplorer" class="rayPlate" aria-labelledby="ray-map">
+  <div class="rayToolbar">
+   <div class="raySwitch onlyJS" role="group" aria-label="Camera view">
+    <button type="button" data-view-choice="A" aria-pressed="true">View A</button>
+    <button type="button" data-view-choice="B" aria-pressed="false">View B</button>
+   </div>
+   <span class="onlyJS" id="rayHelp">Select a pixel or use the arrow keys.</span>
+  </div>
+  <div class="rayData">
+   <div class="rayMap" id="rayMap">
+    <img src="rays/A-map.png" width="64" height="64" id="rayMapImage" alt="Joint minimum counts. A central purple area needs one extra piece. Two small regions at upper left need two extra pieces.">
+    <span class="rayCursor onlyJS" aria-hidden="true"></span>
+    <canvas id="rayPick" class="onlyJS" width="384" height="384" tabindex="0" role="group" aria-label="Selectable 64 by 64 pixel map" aria-describedby="rayHelp"></canvas>
+   </div>
+   <div class="rayTally">
+    <table>
+     <caption class="sr">Pixels in the selected view by minimum extra pieces and minimum blended orders</caption>
+     <thead><tr><th scope="col">Extra pieces</th><th scope="col">Orders</th><th scope="col">Pixels</th></tr></thead>
+     <tbody>
+      <tr><th scope="row"><span class="dotK k0"></span>0</th><td>1</td><td id="nK0">2,256</td></tr>
+      <tr><th scope="row"><span class="dotK k1"></span>1</th><td>2</td><td id="nK1">1,687</td></tr>
+      <tr><th scope="row"><span class="dotK k2"></span>2</th><td>2</td><td>92</td></tr>
+      <tr><th scope="row"><span class="dotK k3"></span>2</th><td>3</td><td>61</td></tr>
+     </tbody>
+     <tfoot><tr><th colspan="2">Total</th><td>4,096</td></tr></tfoot>
+    </table>
+    <div class="rayHere onlyJS" aria-live="polite" aria-atomic="true">
+     <p id="rayAddress">A · (189, 238) · 6 labels</p>
+     <p id="rayOutcome">One extra piece · Two orders</p>
+     <p id="rayWhy">Every whole order fails. Dividing one label gives a stack that meets the tolerance.</p>
+    </div>
+   </div>
+  </div>
+  <figcaption class="onlyJS rayPresets">
+   <span>Try</span>
+   <button data-point="189,238" type="button">Depth tie</button>
+   <button data-point="164,219" type="button">Two extra pieces</button>
+   <button data-point="161,224" type="button">Three orders</button>
+   <button data-point="170,209" type="button">Threshold crossing</button>
+  </figcaption>
+  <p id="rayLoad" class="rayStatus onlyJS" role="status">Loading the recorded rays…</p>
+ </figure>
+ <div class="prose">
+  <div id="rayReadout" class="onlyJS" hidden>
+   <div class="raySample" aria-label="Selected pixel in three renderings">
+    <div><i aria-hidden="true" id="swStock"></i>Stock <small id="stockDiff"></small></div>
+    <div><i aria-hidden="true" id="swTarget"></i>Volume <small>Reference</small></div>
+    <div><i aria-hidden="true" id="swHybrid"></i>Hybrid <small id="hybridDiff"></small></div>
+   </div>
+   <div class="rayNumbers">
+    <div><small>Stack error, upper bound</small><strong id="stackBound"></strong></div>
+    <div><small>Blend error, upper bound</small><strong id="blendBound"></strong></div>
+    <div><small id="whyBound">Whole-order lower bound</small><strong id="rejectBound"></strong></div>
+   </div>
+   <details id="rayRecipe">
+    <summary>Inspect this pixel’s stack and blend</summary>
+    <div class="rayRecipeIntro">
+     <span id="rayWhere"></span>
+     <a id="rayPermalink" href="#ray-map">Link to this pixel</a>
+    </div>
+    <p class="raySmall">Labels run from front to back. Repeated labels keep their original colour. The transmissions of their pieces multiply to the original transmission.</p>
+    <div class="rayWord" id="rayStack"></div>
+    <div class="raySmall" id="frontList"></div>
+    <h4>Minimum blend</h4>
+    <div id="blendWords"></div>
+    <div class="mixLab" id="mixLab" hidden>
+     <div class="mixTop"><label for="mixSlider">Weight on the first order</label><output id="mixPercent" for="mixSlider"></output></div>
+     <input type="range" id="mixSlider" min="0" max="1" step="0.000001" value="0.458761">
+     <div class="mixActions"><button type="button" data-mix="0">Second alone</button><button type="button" data-mix="reset">Verified weight</button><button type="button" data-mix="1">First alone</button></div>
+     <p class="raySmall" id="mixResult"></p>
+    </div>
+    <h4>Linear RGB values</h4>
+    <table class="rayRGB"><thead><tr><th scope="col">Result</th><th scope="col">Red</th><th scope="col">Green</th><th scope="col">Blue</th></tr></thead><tbody id="rayValues"></tbody></table>
+    <p class="raySmall" id="rayCover"></p>
+   </details>
+  </div>
+  <p>At 1,840 of the 4,096 pixels in view A no whole order meets the tolerance. The corresponding figure for B is 1,841. Only <a href="?view=A&amp;x=170&amp;y=209#ray-map" id="thresholdLink">pixel (170, 209)</a> changes category. At (189, 238), where the change in the stock rendering is so conspicuous, both minima stay the same.</p>
+  <p>The distinction between a split and a blend is apparent in the last two rows of the table. In each view 153 pixels require two extra pieces. For 92 of them a blend of just two orders suffices, even though no such pair can be obtained by moving a single layer. The remaining 61 require three orders. These counts apply to the selected patch.</p>
+  <details id="rayProof">
+   <summary>The proof behind the map</summary>
+   <p>Fix the relative order of a few labels and leave the others free to occur anywhere, including between the specified labels. We can bound the colour of every order in this family by maximising a linear combination of the three channels.</p>
+   <p>Give each label a score equal to that linear combination of its source colour. If the scores of two successive labels in the prescribed subsequence increase, some maximising order puts them next to one another. To see this, take a maximising order and treat the intervening layers as a single block. Its score is its projected foreground divided by its opacity. Move the block before the pair if its score is at least that of the first label, and after the pair otherwise. Neither move reduces the result. Combine the adjacent pair and repeat until the prescribed scores are nonincreasing. A descending sort can now include all the free labels.</p>
+   <p>If the two pieces of a split layer transmit <i>u</i> and <i>v</i>, place the whole layer in the earlier position with weight (1 − <i>u</i>)/(1 − <i>uv</i>) and in the later position with the remaining weight. In the blend the intervening layers then receive transmission <i>u</i> relative to the start of this part of the stack, exactly as they do after the split. Conversely, such a pair of orders and a weight determine the cut, with the endpoints corresponding to the unsplit layer.</p>
+   <p>Three specified labels give six possible relative orders, hence 21 unordered pairs of families if we allow repetition. A single split excludes the three pairs of opposite orders, leaving 18. Whenever both families lie strictly to the same side of the tolerance box in some projection, every blend of their members fails. We may choose a different projection for each pair.</p>
+   <p>Among the 153 pixels that require two extra pieces in each view, the relative order of labels 109, 319 and 537 settles 147 cases. Adding 1237 settles the other six. For each pixel we also supply an explicit stack and a blend. The checker evaluates these with exact fractions against validated bounds on the continuous integral.</p>
+   <p><a href="rays/captured-rays.zip" download>Download the ray data and proof checker</a>. The finite checks require Python and NumPy. Recomputing the integrals also needs python-flint.</p>
+  </details>
+  <h3 id="frame-comparison">Frame time and colour error</h3>
+  <p>On the three views of the Christmas tree, stock gsplat took 1.91 ms per frame. Its colour differed from the continuous volume by more than 0.01 in at least one channel at 33.8% of pixels. The hybrid renderer took 4.62 ms. The extra 2.71 ms reduced mean error by 91.5% and brought every pixel within tolerance.</p>
+  <p>For each pixel we took the largest absolute difference in linear red, green or blue between the rendered colour and the independently integrated volume. The mean and worst errors below refer to all 1,105,920 pixels across the three views. They measure agreement with the ray model. We have no photographic ground truth for this comparison.</p>
+  <table class="rayTiming rayQuality" id="rtx-results">
+   <caption>NVIDIA RTX PRO 6000 Blackwell · 768 × 480</caption>
+   <thead><tr><th scope="col">Output</th><th scope="col">Time<span> (ms)</span></th><th scope="col">Mean<span> error</span></th><th scope="col">Worst<span> error</span></th><th scope="col">Pixels<span> &gt; 0.01</span></th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Stock gsplat</th><td>1.91</td><td>0.014358</td><td>0.679948</td><td>373,777</td></tr>
+    <tr><th scope="row">Earlier comparator</th><td>54.27</td><td>0.002243</td><td>0.011683</td><td>1</td></tr>
+    <tr><th scope="row">Forced search</th><td>5.94</td><td>0.000564</td><td>0.005171</td><td>0</td></tr>
+    <tr><th scope="row">Selective</th><td>4.76</td><td>0.001204</td><td>0.006256</td><td>0</td></tr>
+    <tr><th scope="row">Hybrid</th><td>4.62</td><td>0.001216</td><td>0.008866</td><td>0</td></tr>
+    <tr><th scope="row">Direct RGB</th><td>3.57</td><td>0.000188</td><td>0.004396</td><td>0</td></tr>
+   </tbody>
+  </table>
+  <p class="raySmall">For each view and method we timed 36 synchronised frames after six warm-ups. The table gives the mean of the three median frame times. Independent CPU checks ran separately. <a href="rays/rtx-pro-6000.json" download="rtx-pro-6000.json">Timings and error measurements (JSON)</a>.</p>
+  <p>The selective renderer kept a whole order or returned the background at 67.14% of pixels. Sending every ray with more than one hit through the blend search reduced the mean error, but took an extra 1.18 ms per frame. On eligible rays the hybrid renderer tried a single split before searching for a blend. Compared with selective rendering, it replaced 19,432 blends with single stacks and saved 0.14 ms per frame. The worst error rose from 0.00626 to 0.00887.</p>
+  <p>Returning the RGB estimate directly took 3.57 ms and gave the smallest mean and worst errors. The hybrid renderer spent an extra 1.04 ms per frame to express the colour as a single stack or a blend of at most four orders.</p>
+  <p>Completing the stock order past its usual stopping point left 373,672 pixels over tolerance. That count describes one ordering. The certificates in the <a href="#ray-map">ray map</a> rule out every whole order on the indicated pixels.</p>
+  <p>The <a href="https://github.com/chrisvoncsefalvay/combinatorial-limits-of-gs/tree/main/renderer">benchmark instructions</a> cover all six methods and the independent checks.</p>
+  <details id="gb10-results">
+   <summary>Earlier measurements on the NVIDIA GB10</summary>
+  <table class="rayTiming">
+   <caption>NVIDIA GB10 · Median frame time in milliseconds</caption>
+   <thead><tr><th scope="col">Output</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Stock gsplat</th><td>5.55</td><td>5.25</td><td>5.33</td></tr>
+    <tr><th scope="row">Earlier comparator</th><td>268.42</td><td>268.28</td><td>244.52</td></tr>
+    <tr><th scope="row">Selective</th><td>18.66</td><td>18.85</td><td>17.91</td></tr>
+    <tr><th scope="row">Hybrid</th><td>18.18</td><td>18.35</td><td>17.24</td></tr>
+    <tr><th scope="row">Direct RGB</th><td>14.08</td><td>14.17</td><td>13.42</td></tr>
+   </tbody>
+  </table>
+  <p class="raySmall">We measured 15 synchronised frames per method and view after three warm-ups on an NVIDIA GB10 at 768 × 480. The hybrid and direct RGB runs each had a separate selective control, taking 18.72 and 18.64 ms respectively on A. Inputs and outputs remained on the GPU. Independent CPU verification was timed separately.</p>
+  <p>Most of the reduction from the earlier comparator came from reusing a common estimate of the volume colour across candidates. On A, stopping when a single order passed reduced the median from 23.63 to 18.64 ms in the paired comparison. Stock gsplat remained faster. Returning the RGB estimate directly took less time than constructing a stack or a blend, at the expense of having no layer representation to reuse.</p>
+   <p>On the GB10, independent CPU checks of all 1,105,920 pixel–view samples bounded the error by less than 0.00850 for the selective and direct RGB outputs and 0.00908 for the hybrid. A separate selective run including transfer and CPU verification took 3.56, 3.17 and 2.86 seconds for A, B and C respectively, measured once per view. The bounds apply to the recorded results. They establish no bound for an arbitrary future execution of the GPU code.</p>
+  </details>
+  <details id="rayScope">
+   <summary>Capture, calibration and verification</summary>
+   <p>We use Keijiro Takahashi’s <a href="https://huggingface.co/keijiro-tk/splat-data/tree/8eadd6b3319172ce3e1bc5f299e47f4ee9be3434">Christmas Tree</a>, with 1,774,942 splats, and the 3D evaluation path of <a href="https://github.com/nerfstudio-project/gsplat/tree/937e29912570c372bed6747a5c9bf85fed877bae">gsplat 1.5.3</a>. The third view changes the camera position and direction.</p>
+   <p>We continued recording the hits beyond the stock renderer’s early exit. For each hit of isolated opacity <i>α</i> we assigned the Gaussian an optical depth of −log(1 − <i>α</i>) on [0, 1000], retaining its axial shape and linear colour over a black background. This calibration can give the same Gaussian a different peak density on different rays. It specifies neither a common three-dimensional extinction field nor a set of cuts shared by the rays.</p>
+   <p>The RTX PRO 6000 run used the same scene and cameras as the GB10 run. We checked the last timed frame of each method against numerical quadrature. Independent interval bounds also put every pixel of the selective, hybrid, forced search and direct RGB outputs below 0.01. Stock gsplat and the earlier comparator have numerical comparisons only. The bounds apply to the recorded frames.</p>
+  </details>
+ </div>
+</section>
+<section id="related">
+ <div class="prose">
+  <h2>Related work</h2>
+  <h3>Gaussian rendering and depth order</h3>
+  <p><a href="https://doi.org/10.1145/3592433">Kerbl et al. (2023)</a> use depth sorting and front-to-back compositing in 3D Gaussian splatting. <a href="https://doi.org/10.1145/3658187">Radl et al. (2024)</a> refine sorting to improve consistency across views. <a href="https://doi.org/10.1111/cgf.70032">Celarek et al. (2025)</a> illustrate an overlap discrepancy that persists under per-pixel sorting. We take the minimum error over all permutations, allowing the choice to depend on the exact foreground.</p>
+  <h3>Ordering with precedence constraints</h3>
+  <p>The projected score bound uses the adjacent interchange argument from <a href="https://doi.org/10.1287/moor.4.3.215">Monma and Sidney (1979)</a> and affine composition ordering studied by <a href="https://doi.org/10.1007/s00453-017-0397-y">Kawase et al. (2018)</a>. The numerical enclosures use <a href="https://doi.org/10.1007/978-3-319-96418-8_30">Johansson’s validated quadrature</a> in Arb.</p>
+  <h3>Rate splitting</h3>
+  <p>Preserving prescribed gains has a counterpart in Gaussian multiple-access channels. The constructions of <a href="https://doi.org/10.1109/18.485709">Rimoldi and Urbanke (1996)</a> and the interval description of <a href="https://arxiv.org/abs/1608.03663">Mao, Chen and Qiu (2016)</a> give the basis for a construction with at most two pieces per label. When only the colour is prescribed, several different gain vectors may reproduce it. The sharp piece bound uses this additional freedom.</p>
+ </div>
+</section>
+<section id="verification" class="tint">
+ <div class="prose">
+  <h2>Verification</h2>
+  <p>The <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs">Lean proofs on Hugging Face</a> include the complete project and a searchable index of 660 theorems. The project builds with Lean 4.24.0 and Mathlib v4.24.0. Of the declarations in the 80 local modules imported by the entry point, 203 were selected for a separate audit. Their reported axiom dependencies are confined to <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+  <p>We verify the captured rays separately. The <a href="rays/captured-rays.zip" download>captured-ray supplement</a> contains the ray inputs, interval enclosures, exact witnesses and independent Python checker for both 64 × 64 crops. Start with <code>python3 check_minima.py</code>.</p>
+  <details id="proof-index">
+   <summary>Index of selected Lean declarations</summary>
+   <p>Select a theorem to read its Lean source or <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/tree/main/formal/OrderedLayers">browse all modules</a>. The names below omit the common <code>OrderedLayers</code> namespace.</p>
+   <dl class="proofList">
+    <dt>Whole orders and finite refutations</dt><dd><a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Disjunction.lean#L83"><code>Ray.feasible_iff_packed</code></a> · <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Disjunction.lean#L100"><code>Ray.all_fail_iff</code></a> · <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Refutation.lean#L129"><code>Ray.refutation_iff</code></a></dd>
+    <dt>Two-profile obstruction and Gaussian parameters</dt><dd><a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Share.lean#L84"><code>Ray.share_refutation</code></a> · <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/WideDemo.lean#L46"><code>Gaussian.Input.screen_floor</code></a></dd>
+    <dt>Cancellation and colour hull</dt><dd><a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Cancellation.lean#L62"><code>Gaussian.Cancellation.distinct_exact</code></a> · <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Hull.lean#L26"><code>Ray.in_hull</code></a> · <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Hull.lean#L61"><code>Ray.rgb_four</code></a></dd>
+    <dt>Protected labels and splitting</dt><dd><a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Hold.lean#L129"><code>Split.Base.protect_iff</code></a> · <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Twice.lean#L61"><code>Split.Base.twice</code></a> · <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Protected.lean#L34"><code>Ray.capped_weights</code></a></dd>
+    <dt>Sharp colour bound</dt><dd><a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Protected.lean#L47"><code>Ray.optimal_twice</code></a> · <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Sharp.lean#L235"><code>Sharp.sharp_for_all</code></a></dd>
+    <dt>Four-colour optima</dt><dd><a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Budgets.lean#L56"><code>Simplex.frontier</code></a> · <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/Budgets.lean#L93"><code>Simplex.piece_thresholds</code></a> · <a href="https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs/blob/50dce89b5f1e2c497df62e4cce41f3564f8681bb/formal/OrderedLayers/SimplexRay.lean#L96"><code>Simplex.four_thresholds</code></a></dd>
+   </dl>
+  </details>
+  <p>The Lean audit excludes the full description of the gain polytope, the bound of four nonzero multipliers per leaf in the pair test, the search costs and the bit-complexity estimates. The restricted hardness result also relies on the known hardness of <span class="smallcaps">Partition</span>. The formal statements concern the ray model illustrated by the synthetic butterfly.</p>
+  <p>To check the butterfly, the green layers, the five-piece stack, the two-cloud example and the four-colour constructions, download the <a href="examples.json" download="examples.json">rational transmissions and gains</a> and the <a href="check_examples.py" download="check_examples.py">standalone Python checker</a> into the same directory. The checker uses the standard library. For the many-layer illustration it compares integer powers of the weights, so it can check the gap without rounding a root.</p>
+  <pre><code>python3 check_examples.py</code></pre>
+ </div>
+</section>
+<section id="citation">
+ <div class="prose">
+  <h2>Citation</h2>
+  <p>Chris von Csefalvay, HCLTech. <a href="https://github.com/chrisvoncsefalvay/combinatorial-limits-of-gs">Lean proofs, renderer and interactive examples</a>, 2026.</p>
+  <div class="copyLine"><a href="ordered-layers.bib" download="ordered-layers.bib">Download BibTeX</a><button class="onlyJS" id="copyCitation" type="button">Copy BibTeX</button></div>
+  <pre id="citeText"><code>@misc{voncsefalvay2026orderedlayers,
+  author = {von Csefalvay, Chris},
+  title = {{On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes}},
+  howpublished = {Lean proofs, renderer and interactive examples},
+  url = {https://github.com/chrisvoncsefalvay/combinatorial-limits-of-gs},
+  year = {2026}
+}</code></pre>
+  <span class="sr" id="copied" role="status"></span>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="prose"><a href="#top">Back to title</a><a href="#plain">In plain terms</a><a href="#verification">Verification</a></div>
+</footer>
+<script src="optical-model.js"></script>
+<script src="examples.js"></script>
+<script src="article.js"></script>
+<script src="experiment.js"></script>
+<script src="specimen.js"></script>
+<script src="flight.js"></script>
+<script src="rays/study.js"></script>
+</body>
+</html>

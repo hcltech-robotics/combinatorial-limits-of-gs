@@ -1,0 +1,17 @@
+* text=auto
+*.lean text eol=lf
+*.py text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.cu text eol=lf
+*.cuh text eol=lf
+*.sha256 text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+*.mp4 binary
+*.webm binary
+*.zip binary

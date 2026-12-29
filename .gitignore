@@ -1,0 +1,23 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+*.log
+# Keep review files and local reconstructions outside the website.
+*.splat
+*.ply
+*.pdf
+*.tex
+*.npz
+*.npy
+Ordered-layers-offline.html
+Gaussian-layers-review-files.zip
+.lake/
+Audit.local.txt
+renderer/.work/
+renderer/inputs/
+renderer/results/
+renderer/reports/*.json
+*.so
+*.o
