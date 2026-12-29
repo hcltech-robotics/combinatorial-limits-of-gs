@@ -12,8 +12,8 @@ from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
-URL = "https://chrisvoncsefalvay.com/combinatorial-limits-of-gs/"
-REPO = "https://github.com/chrisvoncsefalvay/combinatorial-limits-of-gs"
+URL = "https://hcltech-robotics.github.io/combinatorial-limits-of-gs/"
+REPO = "https://github.com/hcltech-robotics/combinatorial-limits-of-gs"
 TITLE = "On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes"
 
 
