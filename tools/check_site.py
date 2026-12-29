@@ -12,7 +12,7 @@ from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
-URL = "https://chrisvoncsefalvay.github.io/combinatorial-limits-of-gs/"
+URL = "https://chrisvoncsefalvay.com/combinatorial-limits-of-gs/"
 REPO = "https://github.com/chrisvoncsefalvay/combinatorial-limits-of-gs"
 TITLE = "On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes"
 
@@ -22,6 +22,7 @@ class Inventory(HTMLParser):
         super().__init__()
         self.ids, self.urls, self.links = set(), [], {}
         self.checked = 0
+        self.metadata = {}
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -31,6 +32,11 @@ class Inventory(HTMLParser):
         for key in ("href", "src", "poster", "srcset"):
             if key in a:
                 self.urls.append(a[key])
+        if tag == "meta":
+            key = a.get("property") or a.get("name", "")
+            if key.startswith(("og:", "twitter:")):
+                assert key not in self.metadata, key
+                self.metadata[key] = a["content"]
         if tag == "link":
             self.links[a.get("rel")] = a.get("href")
         if tag == "img":
@@ -73,11 +79,21 @@ def web():
         and ld["name"] == TITLE
         and ld["image"]["url"] == URL + "preview.jpg"
     )
+    meta = p.metadata
+    assert meta["og:url"] == ld["url"]
+    assert meta["og:title"] == meta["twitter:title"] == TITLE
+    assert meta["og:image"] == meta["twitter:image"] == ld["image"]["url"]
+    assert meta["og:image:alt"] == meta["twitter:image:alt"] == ld["image"]["caption"]
+    assert meta["twitter:card"] == "summary_large_image"
+    assert meta["og:image:type"] == "image/jpeg"
+    assert int(meta["og:image:width"]) == ld["image"]["width"] == 1200
+    assert int(meta["og:image:height"]) == ld["image"]["height"] == 630
+    assert (DOCS / "preview.jpg").read_bytes().startswith(b"\xff\xd8\xff")
     assert ld["isBasedOn"]["codeRepository"] == REPO
     for section in ("formal", "renderer"):
         assert f"{REPO}/tree/main/{section}" in p.urls
     bib = (DOCS / "ordered-layers.bib").read_text().strip()
-    assert REPO in bib and f'<pre id="citeText"><code>{bib}</code></pre>' in page
+    assert URL in bib and f'<pre id="citeText"><code>{bib}</code></pre>' in page
     assert ld["author"]["name"] == "Chris von Csefalvay"
     assert ld["author"]["affiliation"]["name"] == "HCLTech"
     for name in re.findall(r"url\(([^)]+)\)", (DOCS / "style.css").read_text()):

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://chrisvoncsefalvay.github.io/combinatorial-limits-of-gs/sitemap.xml
+Sitemap: https://chrisvoncsefalvay.com/combinatorial-limits-of-gs/sitemap.xml
