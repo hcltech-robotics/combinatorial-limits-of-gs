@@ -7,9 +7,18 @@
 <meta name="referrer" content="no-referrer">
 <title>On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes</title>
 <meta name="author" content="Chris von Csefalvay">
+<meta name="author" content="Pranav Doma">
+<meta name="author" content="Achyuthan Unni Krishnan">
+<meta name="author" content="Tamás Földi">
 <meta name="description" content="Overlapping Gaussians can give a colour that no ordering of their layers reproduces. On a single ray, three extra pieces always suffice for exact RGB.">
 <meta name="citation_title" content="On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes">
 <meta name="citation_author" content="von Csefalvay, Chris">
+<meta name="citation_author_institution" content="HCLTech">
+<meta name="citation_author" content="Doma, Pranav">
+<meta name="citation_author_institution" content="HCLTech">
+<meta name="citation_author" content="Unni Krishnan, Achyuthan">
+<meta name="citation_author_institution" content="HCLTech">
+<meta name="citation_author" content="Földi, Tamás">
 <meta name="citation_author_institution" content="HCLTech">
 <meta name="citation_language" content="en">
 <link rel="author" href="https://chrisvoncsefalvay.com/">
@@ -31,7 +40,7 @@
 <meta name="twitter:description" content="Overlapping Gaussians can give a colour that no ordering of their layers reproduces. On a single ray, three extra pieces always suffice for exact RGB.">
 <meta name="twitter:image" content="https://hcltech-robotics.github.io/combinatorial-limits-of-gs/preview.jpg">
 <meta name="twitter:image:alt" content="Translucent wings fan out behind a blue and orange butterfly beside the project title, author and website.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes","headline":"On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes","description":"Overlapping Gaussians can give a colour that no ordering of their layers reproduces. On a single ray, three extra pieces always suffice for exact RGB.","author":{"@type":"Person","name":"Chris von Csefalvay","url":"https://chrisvoncsefalvay.com/","affiliation":{"@type":"Organization","name":"HCLTech"}},"inLanguage":"en-GB","isBasedOn":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/hcltech-robotics/combinatorial-limits-of-gs"},"about":[{"@type":"Thing","name":"Gaussian splatting"},{"@type":"Thing","name":"Volume rendering"},{"@type":"Thing","name":"Alpha compositing"}],"subjectOf":{"@type":"Dataset","@id":"https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs","url":"https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs","name":"Combinatorial limits of Gaussian splatting — Lean theorems","description":"660 theorems from the Lean 4 development, with proof text, source locations, dependencies and axiom reports.","creator":{"@type":"Person","name":"Chris von Csefalvay","url":"https://chrisvoncsefalvay.com/","affiliation":{"@type":"Organization","name":"HCLTech"}},"license":"https://opensource.org/license/mit/","isAccessibleForFree":true},"@id":"https://hcltech-robotics.github.io/combinatorial-limits-of-gs/#article","url":"https://hcltech-robotics.github.io/combinatorial-limits-of-gs/","mainEntityOfPage":"https://hcltech-robotics.github.io/combinatorial-limits-of-gs/","image":{"@type":"ImageObject","url":"https://hcltech-robotics.github.io/combinatorial-limits-of-gs/preview.jpg","width":1200,"height":630,"caption":"Translucent wings fan out behind a blue and orange butterfly beside the project title, author and website."}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","name":"On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes","headline":"On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes","description":"Overlapping Gaussians can give a colour that no ordering of their layers reproduces. On a single ray, three extra pieces always suffice for exact RGB.","author":[{"@type":"Person","name":"Chris von Csefalvay","url":"https://chrisvoncsefalvay.com/","affiliation":{"@type":"Organization","name":"HCLTech"}},{"@type":"Person","name":"Pranav Doma","affiliation":{"@type":"Organization","name":"HCLTech"}},{"@type":"Person","name":"Achyuthan Unni Krishnan","affiliation":{"@type":"Organization","name":"HCLTech"}},{"@type":"Person","name":"Tamás Földi","affiliation":{"@type":"Organization","name":"HCLTech"}}],"inLanguage":"en-GB","isBasedOn":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/hcltech-robotics/combinatorial-limits-of-gs"},"about":[{"@type":"Thing","name":"Gaussian splatting"},{"@type":"Thing","name":"Volume rendering"},{"@type":"Thing","name":"Alpha compositing"}],"subjectOf":{"@type":"Dataset","@id":"https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs","url":"https://huggingface.co/datasets/chrisvoncsefalvay/combinatorial-limits-of-gs","name":"Combinatorial limits of Gaussian splatting — Lean theorems","description":"660 theorems from the Lean 4 development, with proof text, source locations, dependencies and axiom reports.","creator":{"@type":"Person","name":"Chris von Csefalvay","url":"https://chrisvoncsefalvay.com/","affiliation":{"@type":"Organization","name":"HCLTech"}},"license":"https://opensource.org/license/mit/","isAccessibleForFree":true},"@id":"https://hcltech-robotics.github.io/combinatorial-limits-of-gs/#article","url":"https://hcltech-robotics.github.io/combinatorial-limits-of-gs/","mainEntityOfPage":"https://hcltech-robotics.github.io/combinatorial-limits-of-gs/","image":{"@type":"ImageObject","url":"https://hcltech-robotics.github.io/combinatorial-limits-of-gs/preview.jpg","width":1200,"height":630,"caption":"Translucent wings fan out behind a blue and orange butterfly beside the project title, author and website."}}</script>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -57,7 +66,8 @@ if((!location.hash||/^#(comparison|top)$/.test(location.hash))&&
 <main>
 <header id="top">
  <h1>On the Combinatorial Limits of Ordered Layers <span>as Representations of Gaussian Volumes</span></h1>
- <p class="byline"><a rel="author" href="https://chrisvoncsefalvay.com/">Chris von Csefalvay</a> <span>HCLTech</span></p>
+ <p class="byline"><a rel="author" href="https://chrisvoncsefalvay.com/">Chris von Csefalvay</a>, <span>Pranav Doma</span>, <span>Achyuthan Unni Krishnan</span>, <span>Tamás Földi</span></p>
+ <p class="affiliation">HCLTech</p>
  <nav aria-label="Project resources">
   <a href="#plain"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20C9 18 6 17 2 18V4c4-1 7 0 10 2 3-2 6-3 10-2v14c-4-1-7 0-10 2Zm0-14v14"/></svg>In plain terms</a>
   <a href="#capture"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4"/><circle cx="12" cy="12" r="4"/></svg>Captured rays</a>
@@ -666,10 +676,11 @@ if((!location.hash||/^#(comparison|top)$/.test(location.hash))&&
 <section id="citation">
  <div class="prose">
   <h2>Citation</h2>
-  <p>Chris von Csefalvay, HCLTech. <a href="https://hcltech-robotics.github.io/combinatorial-limits-of-gs/">Lean proofs, renderer and interactive examples</a>, 2026.</p>
+  <p>Chris von Csefalvay, Pranav Doma, Achyuthan Unni Krishnan, Tamás Földi. HCLTech. <a href="https://hcltech-robotics.github.io/combinatorial-limits-of-gs/">Lean proofs, renderer and interactive examples</a>, 2026.</p>
   <div class="copyLine"><a href="ordered-layers.bib" download="ordered-layers.bib">Download BibTeX</a><button class="onlyJS" id="copyCitation" type="button">Copy BibTeX</button></div>
   <pre id="citeText"><code>@misc{voncsefalvay2026orderedlayers,
-  author = {von Csefalvay, Chris},
+  author = {von Csefalvay, Chris and Doma, Pranav and
+            Unni Krishnan, Achyuthan and Földi, Tamás},
   title = {{On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes}},
   howpublished = {Lean proofs, renderer and interactive examples},
   url = {https://hcltech-robotics.github.io/combinatorial-limits-of-gs/},

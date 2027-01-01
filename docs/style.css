@@ -20,8 +20,8 @@ h1,h2,h3{text-wrap:balance;line-height:1.22}
 h1{max-width:1180px;margin:0 auto;font-size:clamp(2.1rem,3.65vw,3.43rem);font-weight:705;line-height:1.13;letter-spacing:-.052em;text-align:center}
 h1 span{display:block}
 .byline{font-size:clamp(1.05rem,1.49vw,1.32rem);line-height:1.42;margin:1.05rem auto 0;letter-spacing:-.018em}
-.byline span{font-size:.9em;color:var(--muted);white-space:nowrap}
-.byline span::before{content:"";display:inline-block;width:.18em;height:.18em;margin:0 .58em .24em .35em;background:currentColor;border-radius:50%}
+.byline > *{white-space:nowrap}
+.affiliation{font-size:.96rem;color:var(--muted);margin-top:.2rem;line-height:1.4}
 header nav{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:1.18rem auto .4rem}
 header nav a{display:inline-flex;gap:.51rem;padding:.58rem 1.06rem;color:white;border-radius:2rem;background:#25232b;font-size:.965rem;line-height:1.4;align-items:center;justify-content:center;min-height:42px;transition:background .2s var(--ease)}
 header nav a:hover{background:#502398;text-decoration:none}

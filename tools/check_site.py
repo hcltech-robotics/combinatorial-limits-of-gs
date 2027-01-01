@@ -23,6 +23,7 @@ class Inventory(HTMLParser):
         self.ids, self.urls, self.links = set(), [], {}
         self.checked = 0
         self.metadata = {}
+        self.authors = collections.defaultdict(list)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -34,6 +35,8 @@ class Inventory(HTMLParser):
                 self.urls.append(a[key])
         if tag == "meta":
             key = a.get("property") or a.get("name", "")
+            if key in ("author", "citation_author", "citation_author_institution"):
+                self.authors[key].append(a["content"])
             if key.startswith(("og:", "twitter:")):
                 assert key not in self.metadata, key
                 self.metadata[key] = a["content"]
@@ -94,8 +97,19 @@ def web():
         assert f"{REPO}/tree/main/{section}" in p.urls
     bib = (DOCS / "ordered-layers.bib").read_text().strip()
     assert URL in bib and f'<pre id="citeText"><code>{bib}</code></pre>' in page
-    assert ld["author"]["name"] == "Chris von Csefalvay"
-    assert ld["author"]["affiliation"]["name"] == "HCLTech"
+    authors = [
+        ("Chris", "von Csefalvay"),
+        ("Pranav", "Doma"),
+        ("Achyuthan", "Unni Krishnan"),
+        ("Tamás", "Földi"),
+    ]
+    names = [f"{given} {family}" for given, family in authors]
+    citations = [f"{family}, {given}" for given, family in authors]
+    assert [a["name"] for a in ld["author"]] == p.authors["author"] == names
+    assert p.authors["citation_author"] == citations
+    assert p.authors["citation_author_institution"] == ["HCLTech"] * len(authors)
+    assert all(a["affiliation"]["name"] == "HCLTech" for a in ld["author"])
+    assert "author = {" + " and ".join(citations) + "}" in " ".join(bib.split())
     for name in re.findall(r"url\(([^)]+)\)", (DOCS / "style.css").read_text()):
         assert (DOCS / name.strip("'\"")).is_file(), name
     for v in ("wide", "tall"):

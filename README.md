@@ -1,6 +1,6 @@
 # On the Combinatorial Limits of Ordered Layers as Representations of Gaussian Volumes
 
-Chris von Csefalvay · HCLTech
+Chris von Csefalvay, Pranav Doma, Achyuthan Unni Krishnan, Tamás Földi · HCLTech
 
 Two overlapping Gaussian volumes can produce a colour that neither ordering of their layers reproduces. With more Gaussians the same obstruction can survive every permutation. On a single ray, allowing at most three extra pieces always suffices to recover the exact linear RGB colour.
 
